@@ -1,18 +1,29 @@
-# Stage 1: Builder stage (prepare/build static files)
+# ==========================================
+# Stage 1: Builder Stage
+# Prepares and optimizes the static website
+# ==========================================
 FROM alpine:latest AS builder
 
 WORKDIR /build
 COPY index.html .
 
-# Any build or optimization steps run here; build tools stay out of the final image.
+# Prepare production output in /dist (strip empty lines & validate file)
+RUN mkdir -p /dist \
+    && sed '/^[[:space:]]*$/d' index.html > /dist/index.html \
+    && test -s /dist/index.html
 
 
-# Stage 2: Production stage (serve with nginx:latest)
+# ==========================================
+# Stage 2: Production Stage
+# Final lightweight runtime with nginx:latest
+# ==========================================
 FROM nginx:latest
 
-# Copy index.html from the builder stage to Nginx's web root
-COPY --from=builder /build/index.html /usr/share/nginx/html/
+# Copy built index.html from Stage 1 (builder) into Nginx web root
+COPY --from=builder /dist/index.html /usr/share/nginx/html/
 
+# Expose HTTP port 80
 EXPOSE 80
 
+# Keep Nginx running in foreground inside container
 CMD ["nginx", "-g", "daemon off;"]

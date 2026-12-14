@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+    background: radial-gradient(circle at center,
+        #52102f, #200016, #050008);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(white 1px, transparent 1px);
+    background-size: 45px 45px;
+    opacity: .3;
+    animation: stars 15s linear infinite;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(45px); }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 650px;
+    padding: 35px 20px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 60px rgba(255,0,100,.2);
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 60px);
+    color: #ff80ab;
+    text-shadow: 0 0 25px #ff176b;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff176b; }
+    to { text-shadow: 0 0 35px #ffb3cb; }
+}
+
+.scene {
+    perspective: 1000px;
+    height: 230px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.heart {
+    font-size: 130px;
+    filter: drop-shadow(0 0 25px #ff0055);
+    transform-style: preserve-3d;
+    animation: heartbeat 1.4s infinite ease-in-out,
+               rotate3d 5s infinite linear;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+@keyframes rotate3d {
+    0% { rotate: 0deg; }
+    100% { rotate: 360deg; }
+}
+
+h2 {
+    color: #ffd1df;
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.message {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #ffe5ed;
+    margin: 20px 0;
+}
+
+button {
+    padding: 15px 30px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(45deg, #ff176b, #ff80ab);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff176b;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 40px #ff80ab;
+}
+
+#secret {
+    display: none;
+    margin-top: 25px;
+    font-size: 23px;
+    color: #ffb3cb;
+    line-height: 1.7;
+    animation: glow 2s infinite alternate;
+}
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    font-size: 25px;
+    animation: floatUp 7s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 30px;
+    color: #ffb3cb;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+    <h1>I LOVE YOU ❤️</h1>
+
+    <div class="scene">
+        <div class="heart">❤️</div>
+    </div>
+
+    <h2>My Beautiful Wife 💍</h2>
+
+    <div class="message">
+        You are not just my wife...<br>
+        You are my happiness, my strength,<br>
+        my best friend and my whole world. ❤️
+        <br><br>
+        Every moment with you is special.<br>
+        I feel lucky to have you in my life.
+    </div>
+
+    <button onclick="surprise()">
+        💌 Open My Heart
+    </button>
+
+    <div id="secret">
+        I LOVE YOU SO MUCH! ❤️<br>
+        You are my today, tomorrow<br>
+        and forever. 💋<br><br>
+        हमेशा तुम्हारा... ❤️
+    </div>
+
+    <div class="footer">
+        Made with infinite love ❤️<br>
+        Forever Yours 💍
+    </div>
+
+</div>
+
+<script>
+
+function createLove() {
+    const symbols = ["❤️","💕","🌹","💖","💗","✨"];
+
+    const item = document.createElement("div");
+    item.className = "floating";
+    item.innerHTML =
+        symbols[Math.floor(Math.random()*symbols.length)];
+
+    item.style.left = Math.random()*100 + "vw";
+    item.style.animationDuration =
+        (5 + Math.random()*5) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 10000);
+}
+
+setInterval(createLove, 400);
+
+function surprise() {
+    document.getElementById("secret").style.display = "block";
+
+    for(let i=0; i<40; i++) {
+        setTimeout(createLove, i*80);
+    }
+}
+
+</script>
+
+</body>
+</html>

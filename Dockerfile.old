@@ -1,0 +1,4 @@
+# phala chiz hum ne nginx latest image ko laya tha 
+# docker file likh ne ke liye insturication ho ta hai 
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/

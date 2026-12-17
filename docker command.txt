@@ -1,0 +1,38 @@
+@vishvendra88 ➜ /workspaces/docker-file (main) $ history 
+    1  dokcer ps -a 
+    2  docker ps -a 
+    3  docker images 
+    4  dokcer run -d -p 9090:80 --name newcustom:latest 
+    5  dokcer run -d -p 9090:80 --name conainer1  newcustom:latest 
+    6  clear 
+    7  docker run -d -p 9090:80 --name container1 newcustom:latest
+    8  docker ps -a 
+    9  docker start docker 57929db25cb1
+   10  docker start 57929db25cb1
+   11  docker ps -a 
+   12  docker build -t coustomv2 .
+   13  docker images 
+   14  docker run -d -p 5050:80 --name coustom2 coustomv2:latest
+   15  docker ps -a 
+   16  clear
+   17  imags 
+   18  docker images 
+   19  docker run -d -p 6060:80 nginx:latest
+   20  docker ps -a 
+   21  clea 
+   22  cear 
+   23  clear
+   24  dockerps -a 
+   25  docker ps -a 
+   26  dockr exct -it afb0caa4c26c
+   27  dockr exct -it afb0caa4c26c bash
+   28  cler
+   29  clear
+   30  docker exec -it afb0caa4c26c bash
+   31  docker images
+   32  docker ps -a 
+   33  docker commit afb0caa4c26c rewear:v1
+   34  clear 
+   35  docker images 
+   36  git add .
+   37  history 

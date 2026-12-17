@@ -1,0 +1,59 @@
+Docker Basics
+1. Docker: Platform to build, package and run applications in containers.
+2. Docker Image: Readymade template used to create containers.
+3. Docker Container: Running instance of a Docker image.
+4. Dockerfile: Text file containing instructions to build an image.
+5. Docker Hub: Online registry to store and share Docker images.
+6. Nginx: Web server used to host websites.
+7. Docker Daemon: Background service that manages Docker objects.
+8. Docker Client: Interface used to communicate with Docker Daemon.
+Docker Commands
+Command	One-line meaning
+docker images	List all local images.
+docker ps	Show running containers.
+docker ps -a	Show all containers.
+docker pull nginx	Download an image.
+docker build -t myapp:v1 .	Build a Docker image.
+docker run -d nginx	Create and start a container.
+docker start container1	Start an existing stopped container.
+docker stop container1	Stop a running container.
+docker restart container1	Restart a container.
+docker rm container1	Delete a container.
+docker rmi myapp:v1	Delete an image.
+docker exec -it container1 bash	Enter a running container.
+docker logs container1	Check container logs.
+docker inspect container1	View detailed container information.
+docker commit container1 myapp:v1	Create an image from a container.
+docker tag myapp:v1 user/myapp:v1	Tag an image.
+docker push user/myapp:v1	Upload image to Docker Hub.
+docker login	Login to Docker Hub.
+
+Dockerfile Instructions
+1. FROM: Selects the base image.
+2. WORKDIR: Sets the working directory.
+3. COPY: Copies files into the image.
+4. ADD: Copies files and supports additional features like URL and archive extraction.
+5. RUN: Executes commands during image build.
+6. EXPOSE: Documents the container port.
+7. CMD: Defines the default command when the container starts.
+8. ENTRYPOINT: Defines the main executable of the container.
+9. ENV: Sets environment variables.
+10. ARG: Defines build-time variables.
+Important Docker Concepts
+1. Port Mapping: Connects host port with container port.
+2. Multi-Stage Build: Uses multiple stages to create a lean production image.
+3. Docker Volume: Persists data outside the container lifecycle.
+4. Docker Network: Enables communication between containers.
+5. Docker Compose: Manages multiple containers using YAML.
+6. Docker Commit: Saves container filesystem changes into an image.
+7. Docker Registry: Stores and distributes Docker images.
+8. Build Context: Files and directories available to Docker during image build.
+Important Differences
+Comparison	Difference
+Image vs Container	Image is a template; container is its instance.
+Run vs Start	Run creates a new container; start starts an existing container.
+Stop vs Remove	Stop halts a container; remove deletes it.
+CMD vs ENTRYPOINT	CMD provides default arguments/command; ENTRYPOINT defines the main executable.
+COPY vs ADD	COPY copies files; ADD supports extra features.
+
+Interview revision tip: In commands ko daily ek baar terminal mein practice karna. Docker ke fundamentals strong ho jayenge.
